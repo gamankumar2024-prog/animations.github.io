@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            .box{
+                width: 500px;
+                height: 500px;
+                background-color: lightblue;
+                border: 20px solid navy;
+                padding: 30px;
+                margin: 20px;
+                position: relative;
+                overflow: hidden;
+            }
+            .ball{
+                width: 50px;
+                height:50px;
+                background-color: red;
+                border-radius: 50%;
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                animation: bounce 1.5s infinite ease-in-out;
+            }
+            .sq{
+                width:100px;
+                height:100px;
+                background-color: green;
+                position:relative;
+                animation: rot 3s infinite ease-in-out;
+                left: 50%;
+                transform: translateY(-50%);
+            }
+            .tri{
+                animation: rotate 2s infinite ease-in;
+                transform-origin: 100px 100px;
+            }
+            @keyframes rotate{
+                from{
+                    transform: rotate(0deg);
+                }
+                to{
+                    transform: rotate(360deg);
+                }
+            }
+            @keyframes rot {
+                0%{
+                    left:20px;
+                    transform: rotate(0deg);
+                    background-color: green;
+                }
+                50%{
+                    left:500px;
+                    transform: rotate(360deg);
+                    background-color: brown;
+                }
+                100%{
+                    left:20px;
+                    transform: rotate(0deg);
+                    background-color: green;
+                }
+            }
+
+            @keyframes bounce {
+                0%{
+                    top:50px;
+                    background-color: red;
+                }
+                50%{
+                    top:510px;
+                    background-color: yellow;
+                }
+                100%{
+                    top:50px;
+                    background-color: red;
+                }
+            }
+            .moving-circle {
+                animation: slide 3s ease-in-out infinite;
+            }
+            
+            @keyframes slide {
+                0% {
+                    transform: translateX(0px);
+                }
+                50% {
+                    transform: translateX(300px);
+                }
+                100% {
+                    transform: translateX(0px);
+                }
+            }
+            @keyframes moveRight {
+                to { translate: 500px 0; }
+            }
+
+            @keyframes grow {
+                to { scale: 3.5; }
+            }
+            .ball2 {
+                width: 50px;
+                height: 50px;
+                background-color: red;
+                border-radius: 50%;
+                animation: moveRight 2s infinite, grow 2s infinite;
+            }
+    
+        </style>
+    </head>
+    <body>
+        <p><b>Q1)</b></p>
+        <div class="box"> 
+            <div class="ball"> </div>
+        </div>
+        <br>
+        <P><B>Q2)</B></P>
+        <div class="sq"> </div>
+        <br>
+        <br>
+        <br><br><br>
+        <p><b>Q3)</b></p>
+        <svg width="200" height = "200">
+            <polygon class="tri" points = "100,30 40,170 160,170" fill="blue"/>
+        </svg>
+        <br><br><br><br><br>
+        <p><b>Q4)</b></p>
+        <svg width="400" height="100" viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+            <circle class="moving-circle" cx="50" cy="50" r="40" fill="#007bff" />
+        </svg>
+
+        <br><br><br><br><br>
+        <p><b>Q5)</b></p>
+        <div class="ball2"> </div>
+
+        
+        
+    </body>
+</html>
